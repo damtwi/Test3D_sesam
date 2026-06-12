@@ -1,0 +1,2650 @@
+ 
+ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ @
+ @             S E S A M   Software
+ @
+ @   SystEm of Sequential Assimilation Modules
+ @ 
+ @
+ @ Equipe MEOM
+ @ LEGI/IMG
+ @ Grenoble
+ @
+ @ version SESAM 4.3
+ @ (2012)
+ @
+ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ 
+  Check SESAM real variable types:
+  ================================
+  Precision kr :
+  --------------
+  kr              = 8
+  digits(xprec)   = 53
+  epsilon(xprec)  = 2.22044604925031308E-16
+  huge(xprec)     = 1.79769313486231571E+308
+  precision(xprec)= 15
+  
+  Precision kr8:
+  --------------
+  kr8              = 8
+  digits(xprec8)   = 53
+  epsilon(xprec8)  = 2.22044604925031308E-16
+  huge(xprec8)     = 1.79769313486231571E+308
+  precision(xprec8)= 15
+  
+  Precision kr4:
+  --------------
+  kr4              = 4
+  digits(xprec4)   = 24
+  epsilon(xprec4)  = 1.192092896E-7
+  huge(xprec4)     = 3.402823466E+38
+  precision(xprec4)= 6
+ 
+ *** ROUTINE : sesam/defcst :
+          define SESAM configuration
+ *** sesam/defcst/defswi :
+          define SESAM structure
+ *** ROUTINE sesam/defcst/defctl :
+          load user configuration
+ *** ROUTINE : sesam/defctl/readlist :
+          read SESAM configuration file
+     SESAM global parameters :
+      lmoyect       =  F
+      nprint        =  2
+      factoubli     =  1.
+ *** sesam/defcst/defchk :
+          check user configuration
+ ... Vx object configuration:
+  varend =  3
+-------------------------------------------------------------------------
+|   ord  |   ind  |   var  |   dim  |  nmax  |   moy  |   ect  |
+-------------------------------------------------------------------------
+|    1   |    1   |   SSH  |    4D  |      1 |0.0E+00 |0.1E+01 |
+|    2   |    2   |   TEM  |    4D  |      1 |0.0E+00 |0.1E+01 |
+|    3   |    3   |   SAL  |    4D  |      1 |0.0E+00 |0.1E+01 |
+-------------------------------------------------------------------------
+ ... Vy object configuration:
+  dtaend =  3
+-------------------------------------------------------------------------
+|   ord  |   ind  |   dta  |   dim  |  nmax  |   moy  |   ect  |
+-------------------------------------------------------------------------
+|    1   |    1   |   SSH  |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    2   |    2   |   TEM  |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    3   |    3   |   SAL  |    4D  |      1 |0.1E+01 |0.1E+01 |
+-------------------------------------------------------------------------
+ ... Vo object configuration:
+  obsend =  27
+-------------------------------------------------------------------------
+|   obs  |   dta  |   dbs  |  name  |   dim  |  size  |   ref  |   std  |
+-------------------------------------------------------------------------
+|    1   |    1   |    1   |   _tp_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    2   |    1   |    2   |   _j1_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    3   |    1   |    3   |   _j2_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    4   |    1   |    4   |   _j3_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    5   |    1   |    5   |   _tpn_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|    6   |    1   |    6   |   _e1_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    7   |    1   |    7   |   _e1g_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|    8   |    1   |    8   |   _e2_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|    9   |    1   |    9   |   _g2_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|   10   |    1   |   10   |   _j1n_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   11   |    1   |   11   |   _j1g_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   12   |    1   |   12   |   _en_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|   13   |    1   |   13   |   _enn_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   14   |    1   |   14   |   _j2n_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   15   |    1   |   15   |   _j2g_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   16   |    1   |   16   |   _c2_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|   17   |    1   |   17   |   _al_ |    4D  |      1 |0.1E+01 |0.1E+01 |
+|   18   |    1   |   18   |   _alg_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   19   |    1   |   19   |   _h2a_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   20   |    1   |   20   |   _h2ag|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   21   |    1   |   21   |   _s3a_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   22   |    2   |    1   |   _ctd_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   23   |    2   |    2   |   _gli_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   24   |    2   |    3   |   _arg_|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   25   |    3   |    1   |   _sctd|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   26   |    3   |    2   |   _sgli|    4D  |      1 |0.1E+01 |0.1E+01 |
+|   27   |    3   |    3   |   _sarg|    4D  |      1 |0.1E+01 |0.1E+01 |
+-------------------------------------------------------------------------
+ *** ROUTINE : sesam/readarg :
+          interpret user commandline
+ *** ROUTINE : sesam/readarg/readargmode :
+          determine SESAM action from commandline
+  switch/argument: -mode mcmc
+  switch/argument: -inxbas RED_@_ENS0029.cpak.bas
+  switch/argument: -outxbas RED_@_200-90-1500FullObs24jSMPENS0029.cpak.bas
+  switch/argument: -iterate 100
+  switch/argument: -inobs redobs#.cobs
+  switch/argument: -configobs redobs#.cobs
+  switch/argument: -oestd redobs_oestd#.cobs
+  switch/argument: -inobas RED_@_ENS0029.cobs.bas
+  switch/argument: -outobas RED_@_200-90-1500FullObs24jSMPENS0029.cobs.bas
+  switch/argument: -config sesamlist_mcmc
+  -----------------------------
+  module = mcmc
+  action =  7
+  -----------------------------
+  namelist (option name) = sesamlist_mcmc
+  Vx mask (default name) =
+       mask( 1 <=>SSH)  = grid_sossheig.nc
+        "" ( 2 <=>TEM)  = grid_votemper.nc
+        "" ( 3 <=>SAL)  = grid_vosaline.nc
+  Vy mask (default name) =
+       mask( 1 <=>SSH)  = grid_sossheig.nc
+        "" ( 2 <=>TEM)  = grid_votemper.nc
+        "" ( 3 <=>SAL)  = grid_vosaline.nc
+  argoestd =
+       argument  = redobs_oestd#.cobs
+       jextobs   =  2
+       extension = .cobs
+  arginxbas =
+       argument  = RED_@_ENS0029.cpak.bas
+       jextbas   =  1
+       extension = .bas
+  arginobs =
+       argument  = redobs#.cobs
+       jextobs   =  2
+       extension = .cobs
+  argoutxbas =
+       argument  = RED_@_200-90-1500FullObs24jSMPENS0029.cpak.bas
+       jextbas   =  1
+       extension = .bas
+  argconfigobs =
+       argument  = redobs#.cobs
+       jextobs   =  2
+       extension = .cobs
+  arginobas =
+       argument  = RED_@_ENS0029.cobs.bas
+       jextbas   =  1
+       extension = .bas
+  argoutobas =
+       argument  = RED_@_200-90-1500FullObs24jSMPENS0029.cobs.bas
+       jextbas   =  1
+       extension = .bas
+  number of MCMC iterations  = 100
+ *** ROUTINE : sesam/readmsk :
+          read SESAM configuration masks
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ *** ROUTINE : sesam/readmsk/evalhdrmsk :
+          read mask file header
+ Variable dimensions in Vx object (var)
+-----------------------------------------------------------------
+|   ord  |   ind  |   var  |   jpi  |   jpj  |   jpk  |   jpt  |
+-----------------------------------------------------------------
+|    1   |    1   |   SSH  |   105  |    88  |     1  |   120  |
+|    2   |    2   |   TEM  |   105  |    88  |    75  |   120  |
+|    3   |    3   |   SAL  |   105  |    88  |    75  |   120  |
+-----------------------------------------------------------------
+ Variable dimensions in Vy object (dta)
+-----------------------------------------------------------------
+|   ord  |   ind  |   dta  |   jpi  |   jpj  |   jpk  |   jpt  |
+-----------------------------------------------------------------
+|    1   |    1   |   SSH  |   105  |    88  |     1  |   120  |
+|    2   |    2   |   TEM  |   105  |    88  |    75  |   120  |
+|    3   |    3   |   SAL  |   105  |    88  |    75  |   120  |
+-----------------------------------------------------------------
+ Mask dimensions :
+      jpi= 105
+      jpj= 88
+      jpk= 75
+      jpt= 120
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_sossheig.nc
+ 
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_votemper.nc
+ 
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_vosaline.nc
+ 
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_sossheig.nc
+ 
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_votemper.nc
+ 
+ *** ROUTINE : sesam/readmsk/readmsknc
+     ==> READING grid_vosaline.nc
+ 
+ *** ROUTINE : sesam/evalconfig :
+  setup and check SESAM internal configuration
+ *** ROUTINE : ./evalhdrobs :
+          read observation file header
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_tp_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j1_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j2_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j3_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_tpn_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_e1_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_e1g_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_e2_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_g2_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j1n_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j1g_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_en_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_enn_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j2n_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_j2g_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_c2_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_al_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_alg_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_h2a_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_h2ag.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_s3a_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_ctd_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_gli_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_arg_.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_sctd.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_sgli.cobs
+ *** ROUTINE : ./evalhdrobs/evalhdrfilecobs
+     ==> READING file redobs_sarg.cobs
+ 
+  Vx configuration (var)
+  ----------------------
+  Variables |   var_ind   |   var_nbr   |   ratio(%)
+     SSH    |           1        723840            65
+     TEM    |      723841      33445320            40
+     SAL    |    34169161      33445320            40
+  Vx size (jpxend) =  67614480
+  valid points ratio (%) =  40
+ 
+  Vy configuration (dta)
+  ----------------------
+  Variables |   dta_ind   |   dta_nbr   |   ratio(%)
+     SSH    |           1        723840            65
+     TEM    |      723841      33445320            40
+     SAL    |    34169161      33445320            40
+  Vy size (jpyend) =  67614480
+  valid points ratio (%) =  40
+ 
+  Vo configuration (obs)
+  ----------------------
+  Variables |   obs_ind   |   obs_nbr   |   jpitploc  |   ratio(%)
+     _tp    |           1             0             0             0
+     _j1    |           1             0             0             0
+     _j2    |           1             0             0             0
+     _j3    |           1           255             8             0
+     _tp    |         256             0             0             0
+     _e1    |         256             0             0             0
+     _e1    |         256             0             0             0
+     _e2    |         256             0             0             0
+     _g2    |         256             0             0             0
+     _j1    |         256         25523             8             0
+     _j1    |       25779          1311             8             0
+     _en    |       27090             0             0             0
+     _en    |       27090             0             0             0
+     _j2    |       27090          5440             8             0
+     _j2    |       32530           409             8             0
+     _c2    |       32939           252             8             0
+     _al    |       33191          1448             8             0
+     _al    |       34639           251             8             0
+     _h2    |       34890            63             8             0
+     _h2    |       34953             0             0             0
+     _s3    |       34953           898             8             0
+     _ct    |       35851         14280            16             0
+     _gl    |       50131       3692962            16            37
+     _ar    |     3743093       1195470            16            12
+     _sc    |     4938563         14280            16             0
+     _sg    |     4952843       3692962            16            37
+     _sa    |     8645805       1195470            16            12
+  Vo size (jpoend) =  9841274
+  Nbr of interpolation points (jpitpend) =  16
+ 
+  Vx object block configuration
+  -----------------------------
+  size of Vx blocks in memory =  67614480
+  number of blocks =  1
+ &
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+ &  Running SESAM module: MCMC  &
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+ 
+ *** ROUTINE : sesam/modscor/calcmcmc_adap :
+          adaptive MCMC sampler algorithm
+          -> adaptive type: 0
+ *** ROUTINE : ./readcfgobs :
+          read observation configuration
+ *** ROUTINE : ./readcfgobs :
+          read observation configuration
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j3_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j1n_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j1g_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j2n_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j2g_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_c2_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_al_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_alg_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_h2a_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_s3a_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_ctd_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_gli_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_arg_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sctd.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sgli.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sarg.cobs
+ *** ROUTINE : ./readcfgobs :
+          read observation configuration
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j3_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j1n_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j1g_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j2n_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_j2g_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_c2_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_al_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_alg_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_h2a_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_s3a_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_ctd_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_gli_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_arg_.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sctd.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sgli.cobs
+ *** ROUTINE : ../readcfgobs/readcfgfilecobs
+     ==> READING file redobs_sarg.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_j3_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_j1n_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_j1g_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_j2n_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_j2g_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_c2_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_al_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_alg_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_h2a_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_s3a_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_ctd_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_gli_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_arg_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_sctd.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_sgli.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_sarg.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_j3_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_j1n_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_j1g_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_j2n_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_j2g_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_c2_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_al_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_alg_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_h2a_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_s3a_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_ctd_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_gli_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_arg_.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_sctd.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_sgli.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file redobs_oestd_sarg.cobs
+     ==> READING multiple scale input ensemble
+ *** ROUTINE : ./readbas :
+          read Cx, Cy or Co covariance matrix
+     ==> READING directory RED_1_ENS0029.cpak.bas
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0001.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0002.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0003.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0004.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0005.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0006.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0007.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0008.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0009.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0010.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0011.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0012.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0013.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0014.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0015.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0016.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0017.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0018.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0019.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0020.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0021.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0022.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0023.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0024.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0025.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0026.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0027.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0028.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_1_ENS0029.cpak.bas/vct0029.cpak
+ *** ROUTINE : ./readbas :
+          read Cx, Cy or Co covariance matrix
+     ==> READING directory RED_1_ENS0029.cobs.bas
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0001.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0002.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0003.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0004.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0005.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0006.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0007.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0008.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0009.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0010.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0011.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0012.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0013.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0014.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0015.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0016.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0017.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0018.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0019.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0020.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0021.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0022.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0023.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0024.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0025.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0026.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0027.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0028.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j3_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1n_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j1g_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2n_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_j2g_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_c2_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_al_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_alg_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_h2a_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_s3a_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_ctd_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_gli_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_arg_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sctd0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sgli0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_1_ENS0029.cobs.bas/vct_sarg0029.cobs
+ *** ROUTINE : ./readbas :
+          read Cx, Cy or Co covariance matrix
+     ==> READING directory RED_2_ENS0029.cpak.bas
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0001.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0002.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0003.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0004.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0005.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0006.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0007.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0008.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0009.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0010.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0011.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0012.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0013.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0014.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0015.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0016.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0017.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0018.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0019.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0020.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0021.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0022.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0023.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0024.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0025.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0026.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0027.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0028.cpak
+ *** ROUTINE : ../readvar/readcpak
+     ==> READING file ./RED_2_ENS0029.cpak.bas/vct0029.cpak
+ *** ROUTINE : ./readbas :
+          read Cx, Cy or Co covariance matrix
+     ==> READING directory RED_2_ENS0029.cobs.bas
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0001.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0001.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0002.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0002.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0003.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0003.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0004.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0004.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0005.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0005.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0006.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0006.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0007.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0007.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0008.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0008.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0009.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0009.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0010.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0010.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0011.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0011.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0012.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0012.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0013.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0013.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0014.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0014.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0015.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0015.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0016.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0016.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0017.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0017.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0018.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0018.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0019.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0019.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0020.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0020.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0021.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0021.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0022.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0022.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0023.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0023.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0024.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0024.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0025.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0025.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0026.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0026.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0027.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0027.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0028.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0028.cobs
+ *** ROUTINE : ./readvalobs :
+          read observation values
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j3_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1n_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j1g_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2n_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_j2g_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_c2_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_al_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_alg_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_h2a_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_s3a_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_ctd_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_gli_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_arg_0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sctd0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sgli0029.cobs
+ *** ROUTINE : ../readvalobs/readvalfilecobs
+     ==> READING file ./RED_2_ENS0029.cobs.bas/vct_sarg0029.cobs
+     ==> After READING ;) 
+     ==> WRITING output ensemble
+ *** ROUTINE : ./writebas :
+          write Cx covariance matrix
+     ==> WRITING directory RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0001.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0002.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0003.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0004.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0005.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0006.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0007.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0008.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0009.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0010.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0011.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0012.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0013.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0014.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0015.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0016.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0017.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0018.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0019.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0020.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0021.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0022.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0023.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0024.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0025.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0026.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0027.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0028.cpak
+ *** ROUTINE : ../writevar/writecpak
+     ==> WRITING file ./RED_1_200-90-1500FullObs24jSMPENS0029.cpak.bas/vct0029.cpak
+ &
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+ &  End of SESAM module MCMC    &
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+ 
+ 
+ @
+ @ End of SESAM 4.3
+ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

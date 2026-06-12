@@ -1,0 +1,14 @@
+# NetCDF files
+*.nc
+*.nc.bas
+*.cpak
+*.cpak.bas
+*.cobs
+*.cobs.bas
+*.obs.bas
+
+# Outputs
+*.out
+*.log
+
+EOF

@@ -1,0 +1,138 @@
+Script to perform ensemble observational update
+===============================================
+
+1. Preparation of the inversion problem
+---------------------------------------
+
+	a. Preparation of the prior ensemble
+	____________________________________
+
+prepare_prior_ensemble.bash
+-> extract clean nature-run ensemble
+
+prepare_prior_ensemble_vedit.bash
+-> extract prior longer than nature run for time-filtering
+
+extract_ts_prior_time.bash
+->time-along filtering
+
+comb_ts_fast.bash
+-> rebuild the chunked time-filtering data
+-> split first time step of the chunk file in extract_block & open_netcdf
+
+extract_ts_prior_space.bash
+-> space filtering
+
+comb_ts_space.bash
+-> rebuild the chunked space-filtering data
+
+
+
+       b. Prepare SESAM configuration
+	______________________________
+prepare_config.bash
+
+Define sesamlist and mask file
+Define truth to be used in twin experiments
+Prepare zero file
+
+Extract region and time window from NEMO ensemble
+-> 29 members for us (2D or 3D vectors)
+-> one membre as xt 
+
+!!!!!!!!!!
+prepare_nature_run.bash is countain into prepare_config now
+
+prepro_reduce_ens.bash
+-> reduce the prior ensemble
+
+	c. Prepare observation data base (not util as already done)
+	________________________________
+prepare_obs_database.bash
+
+Extract observations for the current region
+Compute ADT by adding MDT to SLA
+Be sure to untar Aviso files before use
+
+A ensemble of python code are available for convert time format (changed_Timeunits.py) concatenate and clean insitu obs from MOOSE.
+
+2. Prepare resolution of inverse problem (ONE BY SCENARIO)
+----------------------------------------------------------
+
+	a. Extract observations and parameterize observation errors
+	___________________________________________________________
+prepare_obs.bash
+prepare_pseudoobs.bash
+# prepare_obs_oestd.bash
+
+Extract the available obs for our scenario
+Extract the PseudoObs from Obs, and add noise corresponding to Obs
+Created a vector with only the std of the PseudoObs
+
+for the std I have to build a 2D std field of the std HF signal. Convert into cpak and then :
+sesam -intf -inobs signal.cpak -outobs oestd.cobs -configobs name_obs.cobs
+I have three std to do. Good Luck bro'
+
+
+NB:
+Changed the config to have the pseudo obs before the filtering and then changed back? index problem?
+
+
+
+3. Solve inverse problem with MCMC sampler
+------------------------------------------
+	a. Prepare covariance localization for MCMC sampler
+	___________________________________________________
+draw_loc_sample.bash
+
+Generates spatially and temporally localized random fields, (using spectral truncation?), to represent prior error covariances that will be used to guide the MCMC.
+
+
+	b. Center-reduce the data
+	_________________________
+prepro_reduce.bash
+#reduce the obs and extract obs from the prior ensemble
+
+	x. Execut the mcmc algorithm
+	____________________________
+update_mcmc_gpu.bash (or update_mcmc.bash)
+
+
+
+3. Solve inverse problem with KALMAN
+------------------------------------------
+	a. Prepare covariance localization for MCMC sampler
+	___________________________________________________
+prepare_loc_domain.bash
+
+update_letkf.bash
+
+pour Kalmann aussi on doit faire attention a la localisation
+avant l'execution:
+l1: taille du sous-domaine (x y z t)
+l2: dx dy dz dt taille influensable (dt en mois)
+l3: "poid" de la gaussienne
+regler la taille en fonction du nombre de coeur.
+
+
+
+4. Evaluate posterior ensemble solution
+---------------------------------------
+
+postpro_reduce.bash  (uncenter-unreduce ensemble + compute mean and std)
+
+a. Prepare independent observations for validation
+
+-> Use  prepare_obs.bash and prepare_obs_oestd.bash with different
+   setting for the list observation and name of observation scenario
+
+b. Compute probabilistic scores (rank histogram, RCRV, CRPS)
+
+prepare_partition_diag.bash
+check_score_global.bash
+
+c. Diagnose ensemble correlation with respect to a reference location
+
+diag_correlation.bash
+
+
