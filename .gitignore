@@ -6,7 +6,7 @@
 *.cobs
 *.cobs.bas
 *.obs.bas
-
+*czon
 # Outputs
 *.out
 *.log
