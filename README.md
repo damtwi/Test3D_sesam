@@ -19,7 +19,7 @@ The assimilation is performed *a posteriori* (i.e. after the model integrations)
 - prescribed observation error covariance matrices,
 - ensemble model outputs.
 
-
+The full dataset needed for this example is available on $SHAREDWORKDIR/Test3D_sesam/ExpCPU
 ---
 
 ## Running the Experiment

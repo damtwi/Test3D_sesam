@@ -1,0 +1,1 @@
+The full dataset needed for this example is available on $SHAREDWORKDIR/Test3D_sesam/ExpCPU
